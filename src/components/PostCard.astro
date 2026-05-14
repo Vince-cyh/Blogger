@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  variant?: 'list' | 'card';
+}
+
+const { post, variant = 'list' } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const href = `/blog/${post.slug}`;
+---
+
+{
+  variant === 'list' ? (
+    <a
+      href={href}
+      class="group flex flex-col gap-1 border-b border-ink-200 py-5 transition-colors hover:bg-ink-50/40 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 dark:border-ink-800 dark:hover:bg-ink-900/40"
+    >
+      <div class="flex-1">
+        <h3 class="font-serif text-xl font-medium text-ink-950 transition-colors group-hover:text-accent dark:text-ink-50 dark:group-hover:text-accent-dark">
+          {title}
+        </h3>
+        {description && (
+          <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">{description}</p>
+        )}
+      </div>
+      <div class="flex shrink-0 items-center gap-3">
+        <FormattedDate date={pubDate} />
+      </div>
+    </a>
+  ) : (
+    <a href={href} class="card group p-6">
+      <FormattedDate date={pubDate} className="mb-2" />
+      <h3 class="font-serif text-xl font-medium text-ink-950 dark:text-ink-50">{title}</h3>
+      {description && (
+        <p class="mt-2 text-sm text-ink-600 dark:text-ink-300">{description}</p>
+      )}
+      {tags.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {tags.map((t) => <span class="pill">{t}</span>)}
+        </div>
+      )}
+    </a>
+  )
+}

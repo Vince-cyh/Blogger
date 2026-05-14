@@ -1,0 +1,36 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BlogPostLayout from '~/layouts/BlogPostLayout.astro';
+
+export async function getStaticPaths() {
+  const isProd = import.meta.env.PROD;
+  const posts = (await getCollection('blog', ({ data }) => !isProd || !data.draft))
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+  return posts.map((post, idx) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      // newer posts are earlier in the array; "next" = newer, "prev" = older
+      next: idx > 0 ? { slug: posts[idx - 1].slug, data: { title: posts[idx - 1].data.title } } : null,
+      prev:
+        idx < posts.length - 1
+          ? { slug: posts[idx + 1].slug, data: { title: posts[idx + 1].data.title } }
+          : null,
+    },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  prev: { slug: string; data: { title: string } } | null;
+  next: { slug: string; data: { title: string } } | null;
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BlogPostLayout post={post} prev={prev} next={next}>
+  <Content />
+</BlogPostLayout>

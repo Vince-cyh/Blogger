@@ -1,0 +1,24 @@
+---
+import { SITE_TITLE, SOCIAL_LINKS } from '~/consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-ink-200 dark:border-ink-800">
+  <div class="container-page flex flex-col gap-3 py-8 text-sm text-ink-500 sm:flex-row sm:items-center sm:justify-between dark:text-ink-400">
+    <p>© {year} {SITE_TITLE}. All rights reserved.</p>
+    <ul class="flex flex-wrap items-center gap-5">
+      {SOCIAL_LINKS.map((s) => (
+        <li>
+          <a class="link-underline hover:text-ink-950 dark:hover:text-ink-50" href={s.href} rel="me noopener">
+            {s.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a class="link-underline hover:text-ink-950 dark:hover:text-ink-50" href="/rss.xml">
+          RSS
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>

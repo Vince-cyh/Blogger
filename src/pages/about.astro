@@ -1,0 +1,82 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Prose from '~/components/Prose.astro';
+import { SITE_TITLE, SOCIAL_LINKS } from '~/consts';
+
+const skills = [
+  'TypeScript',
+  'Node.js',
+  'Astro',
+  'React',
+  'Python',
+  'Java',
+  'CI/CD',
+  'Testing',
+];
+
+const timeline = [
+  { year: '2024 — now', text: 'Building tools for cloud‑native testing & device automation.' },
+  { year: '2021 — 2024', text: 'Led front‑end engineering for several internal platforms.' },
+  { year: '2018 — 2021', text: 'Worked across full‑stack web with a focus on developer experience.' },
+];
+---
+
+<BaseLayout title="About" width="prose">
+  <article>
+    <h1 class="font-serif text-4xl font-medium leading-tight tracking-tight text-ink-950 sm:text-5xl dark:text-ink-50">
+      About
+    </h1>
+
+    <Prose>
+      <p>
+        I'm <strong>{SITE_TITLE}</strong>. I build software and occasionally write about it.
+        I care about <em>boring tools that work</em>, type safety that pays for itself, and
+        documentation that respects the reader's time.
+      </p>
+      <p>
+        This site is the long‑form home for things that don't belong in a tweet — finished
+        projects, reading notes, and the slow accretion of opinions about how to make better
+        software.
+      </p>
+
+      <h2>What I work on</h2>
+      <p>
+        Day‑to‑day I work on test infrastructure and developer tools. On the side I tinker
+        with personal projects across the web stack. Most of what I build is open source.
+      </p>
+
+      <h2>Stack &amp; skills</h2>
+    </Prose>
+
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {skills.map((s) => <li class="pill">{s}</li>)}
+    </ul>
+
+    <Prose>
+      <h2>Timeline</h2>
+    </Prose>
+
+    <ol class="mt-4 space-y-3">
+      {timeline.map((t) => (
+        <li class="grid grid-cols-[10rem_1fr] gap-4 border-b border-ink-200 py-3 text-sm dark:border-ink-800">
+          <span class="font-mono text-ink-500 dark:text-ink-400">{t.year}</span>
+          <span class="text-ink-800 dark:text-ink-200">{t.text}</span>
+        </li>
+      ))}
+    </ol>
+
+    <Prose>
+      <h2>Elsewhere</h2>
+    </Prose>
+
+    <ul class="mt-4 flex flex-wrap gap-5 text-sm">
+      {SOCIAL_LINKS.map((s) => (
+        <li>
+          <a class="link-underline text-ink-700 hover:text-ink-950 dark:text-ink-200 dark:hover:text-ink-50" href={s.href}>
+            {s.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>

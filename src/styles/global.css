@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------- */
+/* Base typography & color tokens                                   */
+/* ---------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #fafaf9;
+  --fg: #0a0a0a;
+  --fg-muted: #525252;
+  --fg-subtle: #a3a3a3;
+  --border: #e7e5e4;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --bg-soft: #171717;
+  --fg: #fafaf9;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #78716c;
+  --border: #262626;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: theme('fontFamily.sans');
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(37, 99, 235, 0.18);
+}
+
+/* ---------------------------------------------------------------- */
+/* Utility helpers                                                  */
+/* ---------------------------------------------------------------- */
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-6 sm:px-8;
+  }
+  .container-prose {
+    @apply mx-auto w-full max-w-prose px-6 sm:px-8;
+  }
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background-color: currentColor;
+    transition: width 220ms ease;
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full border border-ink-200 px-2.5 py-0.5 text-xs text-ink-600 transition-colors hover:border-ink-400 hover:text-ink-900 dark:border-ink-700 dark:text-ink-300 dark:hover:border-ink-500 dark:hover:text-ink-50;
+  }
+  .card {
+    @apply flex flex-col overflow-hidden rounded-lg border border-ink-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm dark:border-ink-800 dark:bg-ink-900;
+  }
+}
+
+/* Code blocks (Shiki) */
+pre.astro-code,
+pre.shiki {
+  @apply rounded-lg border border-ink-200 px-4 py-3 text-sm leading-relaxed dark:border-ink-800;
+}
+
+html.dark pre.astro-code,
+html.dark pre.shiki {
+  background-color: var(--shiki-dark-bg) !important;
+  color: var(--shiki-dark) !important;
+}
+
+html.dark pre.astro-code span,
+html.dark pre.shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}

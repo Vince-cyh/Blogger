@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, cover, tags } = project.data;
+const href = `/projects/${project.slug}`;
+---
+
+<a href={href} class="card group">
+  <div class="aspect-[16/9] w-full overflow-hidden bg-ink-100 dark:bg-ink-800">
+    <img
+      src={cover}
+      alt={`${title} cover`}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+    />
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-serif text-lg font-medium text-ink-950 dark:text-ink-50">
+      {title}
+    </h3>
+    <p class="mt-1.5 line-clamp-2 text-sm text-ink-600 dark:text-ink-300">
+      {summary}
+    </p>
+    {tags.length > 0 && (
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {tags.slice(0, 3).map((t) => <span class="pill">{t}</span>)}
+      </div>
+    )}
+  </div>
+</a>

@@ -1,0 +1,83 @@
+---
+import '~/styles/global.css';
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_LANG } from '~/consts';
+import Header from '~/components/Header.astro';
+import Footer from '~/components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Override page <main> max width: 'page' (default) or 'prose'. */
+  width?: 'page' | 'prose';
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  image = '/og-default.svg',
+  width = 'page',
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${SITE_TITLE}` : SITE_TITLE;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
+---
+
+<!doctype html>
+<html lang={SITE_LANG} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Fonts: Fraunces (serif headings) + Inter (sans body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <!-- SEO -->
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Theme bootstrap (runs before paint to avoid FOUC) -->
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = stored ? stored === 'dark' : prefers;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch {}
+      })();
+    </script>
+  </head>
+
+  <body class="flex min-h-screen flex-col font-sans">
+    <Header />
+    <main class:list={['flex-1 py-12 sm:py-16', width === 'prose' ? '' : '']}>
+      {width === 'prose' ? (
+        <div class="container-prose"><slot /></div>
+      ) : (
+        <div class="container-page"><slot /></div>
+      )}
+    </main>
+    <Footer />
+  </body>
+</html>
